@@ -9,7 +9,6 @@ import {
   useWindowDimensions,
 } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
-import { places } from "../../data/places";
 import { distanceKm, type Place, type AppData } from "../../domain";
 import { cover, photoCaption } from "../../images";
 import { useData } from "../../store";
@@ -154,8 +153,8 @@ function VisitForm({
 }
 export default function PlaceDetail() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const place = places.find((p) => p.id === id);
-  const { data, update, ready, error } = useData();
+  const { data, update, ready, error, catalog } = useData();
+  const place = catalog.find((p) => p.id === id);
   const [message, setMessage] = useState("");
   const { width } = useWindowDimensions();
   if (!place)
@@ -215,15 +214,38 @@ export default function PlaceDetail() {
         title={place.name}
         subtitle={place.description}
       />
-      <Image
-        source={cover(place.id)}
-        style={{
-          height: width < 720 ? 300 : 480,
-          width: "100%",
-          borderRadius: 12,
-        }}
-      />
+      {cover(place.id) ? (
+        <Image
+          source={cover(place.id)}
+          style={{
+            height: width < 720 ? 300 : 480,
+            width: "100%",
+            borderRadius: 12,
+          }}
+        />
+      ) : (
+        <View
+          accessibilityLabel={`Sem fotografia de ${place.name}`}
+          style={{
+            height: width < 720 ? 300 : 480,
+            width: "100%",
+            borderRadius: 12,
+            backgroundColor: "#E4E7DF",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <Text style={s.body}>Sem fotografia disponível</Text>
+        </View>
+      )}
       <Text style={[s.fine, { marginTop: 8 }]}>{photoCaption(place.id)}</Text>
+      {place.dataOrigin === "openstreetmap" && (
+        <Text style={[s.body, { marginTop: 14 }]}>
+          OpenStreetMap · não revisado. Cadastro comunitário: acesso, horários,
+          preços e condições não foram confirmados pelo Desvio. A presença no
+          mapa não garante segurança nem balneabilidade.
+        </Text>
+      )}
       <View
         style={{
           flexDirection: width < 900 ? "column" : "row",
@@ -250,11 +272,18 @@ export default function PlaceDetail() {
             <Text style={s.body}>{place.tip}</Text>
             <Text style={s.body}>◎ {place.address}</Text>
             <Text style={s.fine}>
-              {place.priceLabel} · visita estimada: {place.duration} min
+              {place.priceLabel} ·{" "}
+              {place.duration > 0
+                ? `visita estimada: ${place.duration} min`
+                : "Duração não informada"}
             </Text>
             <Button
               secondary
-              label="Conferir informações oficiais ↗"
+              label={
+                place.dataOrigin === "openstreetmap"
+                  ? "Ver cadastro no OpenStreetMap ↗"
+                  : "Conferir informações oficiais ↗"
+              }
               onPress={() => open(place.source)}
             />
             <Text style={s.fine}>

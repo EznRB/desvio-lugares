@@ -2,6 +2,7 @@ export type City = "Caraguatatuba" | "São Sebastião" | "Ubatuba" | "Ilhabela";
 export type Category = "praia" | "natureza" | "cultura" | "arquitetura";
 export interface Place {
   id: string;
+  dataOrigin?: "openstreetmap";
   name: string;
   category: Category;
   neighborhood: string;
@@ -11,7 +12,7 @@ export interface Place {
   address: string;
   latitude: number;
   longitude: number;
-  /** Editorial estimate, in minutes. */
+  /** Editorial estimate in minutes; 0 means not provided by the source. */
   duration: number;
   free: boolean;
   priceLabel: string;

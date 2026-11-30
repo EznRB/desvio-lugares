@@ -10,6 +10,7 @@ export default function PlaceCard({ place }: { place: Place }) {
   const { data, update, ready } = useData();
   const [error, setError] = useState("");
   const saved = data.favorites.includes(place.id);
+  const photo = cover(place.id);
   return (
     <View style={{ flex: 1, minWidth: 0, gap: 12 }}>
       <View>
@@ -18,10 +19,27 @@ export default function PlaceCard({ place }: { place: Place }) {
           accessibilityLabel={`Conhecer ${place.name}`}
           onPress={() => router.push(`/place/${place.id}`)}
         >
-          <Image
-            source={cover(place.id)}
-            style={{ width: "100%", height: 260, borderRadius: 9 }}
-          />
+          {photo ? (
+            <Image
+              source={photo}
+              style={{ width: "100%", height: 260, borderRadius: 9 }}
+            />
+          ) : (
+            <View
+              accessibilityLabel={`Sem fotografia de ${place.name}`}
+              style={{
+                height: 260,
+                backgroundColor: "#E4E7DF",
+                borderRadius: 9,
+                alignItems: "center",
+                justifyContent: "center",
+                gap: 12,
+              }}
+            >
+              <Text style={{ fontSize: 30, color: colors.muted }}>◎</Text>
+              <Text style={s.fine}>Sem fotografia disponível</Text>
+            </View>
+          )}
           <View
             style={{
               position: "absolute",
@@ -106,9 +124,17 @@ export default function PlaceCard({ place }: { place: Place }) {
           <Text style={{ color: colors.green, fontSize: 25 }}>↗</Text>
         </View>
         <Text style={[s.fine, { marginTop: 5 }]}>
-          ◎ {place.city} · {place.neighborhood} · ~{place.duration} min de
-          visita
+          ◎ {place.city}
+          {place.neighborhood ? ` · ${place.neighborhood}` : ""} ·{" "}
+          {place.duration > 0
+            ? `~${place.duration} min de visita`
+            : "Duração não informada"}
         </Text>
+        {place.dataOrigin === "openstreetmap" && (
+          <Text style={[s.fine, { marginTop: 7 }]}>
+            OpenStreetMap · não revisado
+          </Text>
+        )}
         <Text
           numberOfLines={2}
           style={[s.body, { fontSize: 13, lineHeight: 21, marginTop: 10 }]}

@@ -1,6 +1,6 @@
 # Desvio
 
-**Pequenas descobertas pelo Litoral Norte.** Guia pessoal de 12 lugares, três por cidade em Caraguatatuba, São Sebastião, Ubatuba e Ilhabela, com curadoria, favoritos, roteiro e passaporte de visitas. Aplicativo original em React Native, Expo SDK 58, TypeScript e Expo Router; experiência web editorial e recursos móveis próprios.
+**Pequenas descobertas pelo Litoral Norte.** Guia pessoal com 12 lugares editoriais e 92 registros abertos OSM em Caraguatatuba, São Sebastião, Ubatuba e Ilhabela, com curadoria, favoritos, roteiro e passaporte de visitas. Aplicativo original em React Native, Expo SDK 58, TypeScript e Expo Router; experiência web editorial e recursos móveis próprios.
 
 ## Executar
 
@@ -27,7 +27,7 @@ A prévia local serve o bundle web exportado. Resultados efetivamente executados
 
 ## O que fazer no app
 
-1. Escolher cidade e explorar 12 lugares do Litoral Norte; buscar nome/bairro/cidade e combinar categoria (incluindo Praias) com entrada gratuita.
+1. Escolher cidade e explorar a curadoria ou abrir o catálogo virtualizado em `/catalog`, com 104 documentos regionais (12 editoriais + 92 OSM); buscar nome/bairro/cidade e combinar categoria (incluindo Praias) com entrada gratuita.
 2. Abrir detalhes, endereço, história e fonte oficial. Tempos são estimativas editoriais; preços/programação precisam de confirmação no local oficial.
 3. Guardar favoritos e recuperá-los ao reabrir.
 4. Montar roteiro de até seis paradas, alterar ordem e abrir trajeto de carro no Google Maps, observando o aviso de travessia por balsa para Ilhabela. A interface mostra duração estimada de visita; não apresenta distância do roteiro como percurso viário.
@@ -52,7 +52,7 @@ Capturas reais produzidas pelo QA de navegador; podem ser substituídas pela ver
 
 Base: Expo, React, React Native, TypeScript. Navegação: Expo Router, linking, screens e safe-area-context. Dados locais: AsyncStorage. Mobile: expo-location, expo-image-picker, expo-file-system e expo-haptics. Web: react-native-web, react-dom e Leaflet com OpenStreetMap. Visual: Cormorant Garamond, DM Sans, expo-font, lucide-react-native e SVG. Qualidade: ESLint, expo-doctor, runner Node e playwright-core. Versões em package.json/package-lock.json.
 
-Não existe backend nem autenticação: o uso é individual e os dados ficam no aparelho/navegador. Desinstalar ou limpar armazenamento pode perder favoritos, roteiro, notas e fotos. AsyncStorage não é armazenamento criptografado. Assets nativos são empacotados; na web a abertura inicial exige rede, mapas externos dependem de conexão e não há garantia de hard reload offline sem service worker. Não há sincronização, compartilhamento público do passaporte ou diagnóstico por IA.
+Não há autenticação nem banco de dados pessoais: o uso é individual e favoritos, roteiro e passaporte ficam no aparelho/navegador. A API pública `GET /api/places` entrega apenas o snapshot de lugares, em leitura, com filtros `city`, `q` e `limit`. Desinstalar ou limpar armazenamento pode perder favoritos, roteiro, notas e fotos. AsyncStorage não é armazenamento criptografado. Assets nativos são empacotados; na web a abertura inicial exige rede, mapas externos dependem de conexão e não há garantia de hard reload offline sem service worker. Não há sincronização de dados pessoais, compartilhamento público do passaporte ou diagnóstico por IA.
 
 ## Imagens e fontes
 
@@ -60,7 +60,7 @@ A fotografia de abertura regional é Jabaquara, Ilhabela (`assets/coast/ilhabela
 
 O catálogo anterior de São Paulo permanece acessível por links, favoritos, roteiros e passaporte existentes, como acervo fora da descoberta regional. Créditos desse acervo continuam em CREDITOS-FOTOS.md. Pinos são aproximados, não acessos GPS precisos. Não há dados em tempo real de horários, preços, filas de balsa ou balneabilidade.
 
-**Atualização regional validada:** produção HTTPS e 44 verificações E2E remotas aprovadas, sem erros de página. CI aprovada com instalação limpa, nove testes, TypeScript, lint, Expo Doctor e exportações Android/web. Evidências e identificação da versão em [VERIFICACAO.md](docs/VERIFICACAO.md). Hardware físico continua pendente.
+**Registro histórico da versão regional anterior:** produção HTTPS e 44 verificações E2E remotas aprovadas, sem erros de página. CI aprovada com instalação limpa, nove testes, TypeScript, lint, Expo Doctor e exportações Android/web. Evidências e identificação da versão em [VERIFICACAO.md](docs/VERIFICACAO.md). Hardware físico continua pendente.
 
 ## Avaliação e equipe
 
@@ -74,3 +74,18 @@ O catálogo anterior de São Paulo permanece acessível por links, favoritos, ro
 | Preencher | Preencher | Preencher URL | Preencher |
 
 Ajustar ao grupo real. IA apoiou a implementação/documentação; os alunos precisam revisar, testar e explicar o código. Não fabricar nomes, autoria ou commits. A camada mobile foi concebida para este projeto, sem reaproveitar a do Arena. Antes da entrega, validar aparelho físico, preencher equipe, inserir evidências do aparelho e revisar o PDF.
+
+## Catálogo aberto e busca semântica - 29/11/2026
+
+O snapshot OSM contém 92 registros: Caraguatatuba 11, São Sebastião 18, Ubatuba 41 e Ilhabela 22. São dados comunitários, não confirmação de acesso autorizado, gratuidade, segurança ou condições atuais. Atribuição: © OpenStreetMap contributors, ODbL 1.0. Critérios, fontes e atualização em [DADOS-ABERTOS.md](docs/DADOS-ABERTOS.md).
+
+```sh
+npm run sync:places
+npm run index:ai
+```
+
+A sincronização é uma tarefa editorial ocasional via Overpass e validação municipal IBGE; não ocorre a cada visita. Depois de alterar o catálogo, regenerar o índice semântico. `public/ai/index.json` contém embeddings reais de 104 documentos, incluindo a curadoria e o snapshot. Não são respostas geradas ou dados turísticos inventados.
+
+A busca com IA funciona **somente no navegador**, por significado, com Web Worker/WASM e Transformers.js 3.8.1. Usa `Xenova/paraphrase-multilingual-MiniLM-L12-v2`, Apache-2.0, revisão fixada `2c4055b12046f11709e9df2c122e59ffbdc2f900`. O primeiro uso baixa aproximadamente 150 MB; requer rede, memória e suporte do navegador. O cache pode ser removido pelo navegador. A inferência da consulta é local; arquivos do modelo vêm de terceiros. Não enviar informações pessoais na busca.
+
+No Expo Go permanecem catálogo/cache e busca textual; a opção de IA aponta para a experiência web, sem afirmar inferência nativa. Similaridade semântica não valida horário, balneabilidade, acesso ou segurança. Falha de download/modelo não transforma busca textual em IA simulada. O estado dos testes finais e implantação desta evolução deve ser consultado em VERIFICACAO.md; a aprovação histórica de 44 casos não é evidência automática desta versão. Equipe real e QA físico continuam pendentes.

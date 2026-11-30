@@ -16,6 +16,37 @@ export default function Credits() {
         title="Um olhar, muitos autores."
         subtitle="Fotografias reais com autoria e licenças abertas. A foto contextual de Caraguatatuba não representa a Praia da Mococa. São registros de arquivo."
       />
+      <View style={{ gap: 12, paddingVertical: 25 }}>
+        <Text style={s.body}>
+          Catálogo ampliado: © OpenStreetMap contributors, licença ODbL 1.0.
+          Registros comunitários não revisados; preços, horários e fotografias
+          ausentes permanecem desconhecidos.
+        </Text>
+        <Button
+          secondary
+          label="Fonte e licença OpenStreetMap ↗"
+          onPress={() => open("https://www.openstreetmap.org/copyright")}
+        />
+        <Text style={s.body}>
+          Busca por significado: Transformers.js e modelo multilíngue MiniLM,
+          ambos Apache 2.0. Inferência local no navegador; catálogo e busca
+          textual disponíveis também no aplicativo nativo.
+        </Text>
+        <Button
+          secondary
+          label="Código do Transformers.js ↗"
+          onPress={() => open("https://github.com/huggingface/transformers.js")}
+        />
+        <Button
+          secondary
+          label="Modelo aberto MiniLM ↗"
+          onPress={() =>
+            open(
+              "https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+            )
+          }
+        />
+      </View>
       {credits.map((item) => (
         <View
           key={item.place}

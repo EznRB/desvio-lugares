@@ -187,7 +187,7 @@ const base = process.env.BASE_URL || "http://127.0.0.1:4175";
     const bp = await broken.newPage();
     await bp.goto(base, { waitUntil: "networkidle" });
     await bp
-      .getByText("Não foi possível ler seus dados locais.", { exact: false })
+      .getByText("Não foi possível ler seus dados ou catálogo locais.", { exact: false })
       .waitFor();
     assert.equal(
       await bp.evaluate(() => localStorage.getItem("desvio:v1")),
@@ -196,7 +196,7 @@ const base = process.env.BASE_URL || "http://127.0.0.1:4175";
     checks++;
     await bp.getByRole("link", { name: "Meu roteiro", exact: true }).click();
     await bp
-      .getByText("Não foi possível ler seus dados locais.", { exact: false })
+      .getByText("Não foi possível ler seus dados ou catálogo locais.", { exact: false })
       .filter({ visible: true })
       .waitFor();
     checks++;

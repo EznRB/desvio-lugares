@@ -6,7 +6,9 @@ import { Button, colors, s } from "./ui";
 export default function CityPicker({
   city,
   onChange,
+  editorial = true,
 }: {
+  editorial?: boolean;
   city: City | "todos";
   onChange: (city: City | "todos") => void;
 }) {
@@ -68,8 +70,9 @@ export default function CityPicker({
             "Praias, cultura caiçara e natureza. Escolha uma cidade para conhecer seus lugares e planejar as paradas."}
         </Text>
         <Text style={s.fine}>
-          {selected?.tip ??
-            "Três descobertas por cidade. Durações estimam a visita, sem deslocamento. Confira as condições locais."}
+          {editorial
+            ? selected?.tip ?? "Três descobertas por cidade. Durações estimam a visita, sem deslocamento. Confira as condições locais."
+            : "Catálogo comunitário ampliado. Confirme acesso e condições de visita nas fontes locais."}
         </Text>
         <View style={{ flexDirection: "row", gap: 10, flexWrap: "wrap" }}>
           {selected && (

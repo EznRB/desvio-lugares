@@ -64,13 +64,21 @@ export function Heading({
     </View>
   );
 }
-export function Page({ children }: { children: React.ReactNode }) {
+export function Page({
+  children,
+  scroll = true,
+}: {
+  children: React.ReactNode;
+  scroll?: boolean;
+}) {
+  const Container = scroll ? ScrollView : View;
   const { width } = useWindowDimensions();
   const path = usePathname();
   const insets = useSafeAreaInsets();
   const small = width < 720;
   const nav = [
     ["Descobrir", "/"],
+    ["Explorar", "/catalog"],
     ["Meu roteiro", "/route"],
     ["Favoritos", "/saved"],
     ["Passaporte", "/passport"],
@@ -79,7 +87,12 @@ export function Page({ children }: { children: React.ReactNode }) {
     <View
       style={{ flex: 1, backgroundColor: colors.paper, paddingTop: insets.top }}
     >
-      <ScrollView contentContainerStyle={{ paddingBottom: small ? 90 : 0 }}>
+      <Container
+        style={{ flex: 1 }}
+        {...(scroll
+          ? { contentContainerStyle: { paddingBottom: small ? 90 : 0 } }
+          : {})}
+      >
         <View style={[s.nav, { paddingHorizontal: small ? 22 : 48 }]}>
           <Pressable
             accessibilityRole="link"
@@ -118,29 +131,32 @@ export function Page({ children }: { children: React.ReactNode }) {
           style={{
             width: "100%",
             maxWidth: 1376,
+            flex: scroll ? undefined : 1,
             alignSelf: "center",
             paddingHorizontal: small ? 22 : 48,
           }}
         >
           {children}
         </View>
-        <View style={s.footer}>
-          <Text style={s.logo}>↗ desvio</Text>
-          <Text style={s.body}>Outros caminhos entre a serra e o mar.</Text>
-          <Pressable
-            accessibilityRole="link"
-            onPress={() => router.push("/credits")}
-          >
-            <Text style={[s.fine, { textDecorationLine: "underline" }]}>
-              Fotografias e créditos ↗
+        {scroll && (
+          <View style={s.footer}>
+            <Text style={s.logo}>↗ desvio</Text>
+            <Text style={s.body}>Outros caminhos entre a serra e o mar.</Text>
+            <Pressable
+              accessibilityRole="link"
+              onPress={() => router.push("/credits")}
+            >
+              <Text style={[s.fine, { textDecorationLine: "underline" }]}>
+                Fotografias e créditos ↗
+              </Text>
+            </Pressable>
+            <Text style={s.fine}>
+              Guia editorial independente · Litoral Norte de SP{"\n"}Visite os
+              canais oficiais antes de sair. Respeite cada lugar.
             </Text>
-          </Pressable>
-          <Text style={s.fine}>
-            Guia editorial independente · Litoral Norte de SP{"\n"}Visite os
-            canais oficiais antes de sair. Respeite cada lugar.
-          </Text>
-        </View>
-      </ScrollView>
+          </View>
+        )}
+      </Container>
       {small && (
         <View
           style={[s.bottom, { paddingBottom: Math.max(insets.bottom, 12) }]}

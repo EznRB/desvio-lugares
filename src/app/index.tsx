@@ -268,6 +268,34 @@ export default function Discover() {
         <Text style={s.body}>
           Praias, natureza e cultura em quatro cidades.
         </Text>
+        <View
+          style={{
+            gap: 14,
+            padding: 24,
+            backgroundColor: "#ECEEE1",
+            borderRadius: 12,
+          }}
+        >
+          <Text
+            style={{ fontFamily: "Serif", fontSize: 32, color: colors.green }}
+          >
+            Um litoral inteiro para explorar.
+          </Text>
+          <Text style={s.body}>
+            Amplie a descoberta com a base aberta do OpenStreetMap e encontre
+            lugares por significado usando IA de código aberto.
+          </Text>
+          <Button
+            secondary
+            label="Explorar base aberta e busca com IA ↗"
+            onPress={() =>
+              router.push({
+                pathname: "/catalog",
+                params: city === "todos" ? {} : { city },
+              })
+            }
+          />
+        </View>
         <CityPicker
           city={city}
           onChange={(value) => {

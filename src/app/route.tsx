@@ -9,18 +9,17 @@ import {
 } from "react-native";
 import { router } from "expo-router";
 import { useData } from "../store";
-import { places } from "../data/places";
 import { buildRouteLink } from "../domain";
 import { ferrySource } from "../data/cities";
 import { cover } from "../images";
 import { Button, Heading, Page } from "../components/ui";
 
 export default function RouteScreen() {
-  const { data, ready, error, update } = useData();
+  const { data, ready, error, update, catalog } = useData();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const stops = data.route.flatMap((id) => {
-    const place = places.find((p) => p.id === id);
+    const place = catalog.find((p) => p.id === id);
     return place ? [place] : [];
   });
   async function change(id: string, direction: number | null) {
@@ -98,6 +97,8 @@ export default function RouteScreen() {
                 <Text style={s.copy}>
                   {stops.reduce((total, place) => total + place.duration, 0)}{" "}
                   min de visita · deslocamento à parte
+                  {stops.some((place) => place.duration === 0) &&
+                    ` · ${stops.filter((place) => place.duration === 0).length} parada(s) sem estimativa`}
                 </Text>
               </View>
               {stops.map((place, index) => (
@@ -105,21 +106,53 @@ export default function RouteScreen() {
                   <Text style={s.number}>
                     {String(index + 1).padStart(2, "0")}
                   </Text>
-                  <Image
-                    source={cover(place.id)}
-                    style={s.image}
-                    accessibilityLabel={place.name}
-                  />
+                  {cover(place.id) ? (
+                    <Image
+                      source={cover(place.id)}
+                      style={s.image}
+                      accessibilityLabel={place.name}
+                    />
+                  ) : (
+                    <View
+                      accessibilityLabel={`Sem fotografia de ${place.name}`}
+                      style={[
+                        s.image,
+                        {
+                          backgroundColor: "#E4E7DF",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        },
+                      ]}
+                    >
+                      <Text
+                        style={{
+                          fontFamily: "DM",
+                          fontSize: 11,
+                          color: "#68736A",
+                        }}
+                      >
+                        Sem foto
+                      </Text>
+                    </View>
+                  )}
                   <View style={s.info}>
                     <Pressable
                       accessibilityRole="link"
-                      onPress={() => router.push(`/place/${place.id}`)}
+                      onPress={() =>
+                        router.push(`/place/${encodeURIComponent(place.id)}`)
+                      }
                     >
                       <Text style={s.name}>{place.name}</Text>
                     </Pressable>
                     <Text style={s.copy}>
-                      {place.city} · {place.duration} min
+                      {place.city} ·{" "}
+                      {place.duration > 0
+                        ? `${place.duration} min`
+                        : "Duração não informada"}
                     </Text>
+                    {place.dataOrigin === "openstreetmap" && (
+                      <Text style={s.copy}>OpenStreetMap · não revisado</Text>
+                    )}
                     <View style={s.actions}>
                       <Pressable
                         accessibilityRole="button"

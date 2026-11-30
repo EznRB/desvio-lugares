@@ -1,0 +1,969 @@
+{
+  "generatedAt": "2026-11-29T19:28:23.482Z",
+  "source": {
+    "name": "OpenStreetMap via Overpass API",
+    "endpoint": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+    "query": "[out:json][timeout:45][maxsize:16777216];area[\"ISO3166-2\"=\"BR-SP\"][\"admin_level\"=\"4\"]->.sp;area(area.sp)[\"admin_level\"=\"8\"][\"IBGE:GEOCODIGO\"~\"^(3510500|3550704|3555406|3520400)$\"]->.cities;(nwr(area.cities)[\"natural\"=\"beach\"][\"name\"];nwr(area.cities)[\"tourism\"=\"museum\"][\"name\"];nwr(area.cities)[\"historic\"~\"^(fort|castle|ruins|archaeological_site|building|church|monastery|city_gate)$\"][\"name\"];);out center tags;"
+  },
+  "license": {
+    "name": "ODbL 1.0",
+    "url": "https://opendatacommons.org/licenses/odbl/1-0/"
+  },
+  "attribution": {
+    "text": "© OpenStreetMap contributors",
+    "url": "https://www.openstreetmap.org/copyright"
+  },
+  "cities": [
+    {
+      "name": "Caraguatatuba",
+      "ibgeId": 3510500,
+      "boundaryUrl": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/3510500?formato=application/vnd.geo+json&qualidade=maxima",
+      "count": 11
+    },
+    {
+      "name": "São Sebastião",
+      "ibgeId": 3550704,
+      "boundaryUrl": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/3550704?formato=application/vnd.geo+json&qualidade=maxima",
+      "count": 18
+    },
+    {
+      "name": "Ubatuba",
+      "ibgeId": 3555406,
+      "boundaryUrl": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/3555406?formato=application/vnd.geo+json&qualidade=maxima",
+      "count": 41
+    },
+    {
+      "name": "Ilhabela",
+      "ibgeId": 3520400,
+      "boundaryUrl": "https://servicodados.ibge.gov.br/api/v3/malhas/municipios/3520400?formato=application/vnd.geo+json&qualidade=maxima",
+      "count": 22
+    }
+  ],
+  "places": [
+    {
+      "id": "osm-node-14384333495",
+      "name": "Espaço Hartãt",
+      "city": "Caraguatatuba",
+      "category": "cultura",
+      "latitude": -23.6193349,
+      "longitude": -45.3899431,
+      "address": "Rua Bartolomeu Bueno da Silva, 1231, Martim de Sá",
+      "tags": ["museu"],
+      "source": "https://www.openstreetmap.org/node/14384333495"
+    },
+    {
+      "id": "osm-node-10286710286",
+      "name": "Museu de Arte e Cultura de Caraguatatuba",
+      "city": "Caraguatatuba",
+      "category": "cultura",
+      "latitude": -23.6224668,
+      "longitude": -45.4109876,
+      "tags": ["museu"],
+      "source": "https://www.openstreetmap.org/node/10286710286"
+    },
+    {
+      "id": "osm-way-227888114",
+      "name": "Praia Brava",
+      "city": "Caraguatatuba",
+      "category": "praia",
+      "latitude": -23.6282048,
+      "longitude": -45.3681091,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/227888114"
+    },
+    {
+      "id": "osm-way-199385568",
+      "name": "Praia da Cocanha",
+      "city": "Caraguatatuba",
+      "category": "praia",
+      "latitude": -23.5765938,
+      "longitude": -45.3136449,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/199385568"
+    },
+    {
+      "id": "osm-relation-7785028",
+      "name": "Praia da Fazenda",
+      "city": "Caraguatatuba",
+      "category": "praia",
+      "latitude": -23.5999591,
+      "longitude": -45.2949583,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/7785028"
+    },
+    {
+      "id": "osm-relation-5991921",
+      "name": "Praia das Palmeiras",
+      "city": "Caraguatatuba",
+      "category": "praia",
+      "latitude": -23.6650191,
+      "longitude": -45.4298247,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/5991921"
+    },
+    {
+      "id": "osm-node-14384421449",
+      "name": "Praia do Camaroeiro",
+      "city": "Caraguatatuba",
+      "category": "praia",
+      "latitude": -23.62446,
+      "longitude": -45.398924,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/node/14384421449"
+    },
+    {
+      "id": "osm-relation-7785027",
+      "name": "Praia do Fogaça",
+      "city": "Caraguatatuba",
+      "category": "praia",
+      "latitude": -23.5936334,
+      "longitude": -45.290893,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/7785027"
+    },
+    {
+      "id": "osm-node-14384421448",
+      "name": "Praia do Garcez",
+      "city": "Caraguatatuba",
+      "category": "praia",
+      "latitude": -23.6302925,
+      "longitude": -45.3948769,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/node/14384421448"
+    },
+    {
+      "id": "osm-node-5266458959",
+      "name": "Praia do Mato",
+      "city": "Caraguatatuba",
+      "category": "praia",
+      "latitude": -23.5997394,
+      "longitude": -45.2869856,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/node/5266458959"
+    },
+    {
+      "id": "osm-relation-5991910",
+      "name": "Prainha",
+      "city": "Caraguatatuba",
+      "category": "praia",
+      "latitude": -23.6311715,
+      "longitude": -45.3910884,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/5991910"
+    },
+    {
+      "id": "osm-way-545398452",
+      "name": "Baia do Araça",
+      "city": "São Sebastião",
+      "category": "praia",
+      "latitude": -23.8169586,
+      "longitude": -45.4071317,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/545398452"
+    },
+    {
+      "id": "osm-node-10905551274",
+      "name": "Casa Brasileira",
+      "city": "São Sebastião",
+      "category": "cultura",
+      "latitude": -23.8024374,
+      "longitude": -45.3984968,
+      "address": "Avenida Doutor Altino Arantes, 80, Cento",
+      "tags": ["museu"],
+      "source": "https://www.openstreetmap.org/node/10905551274"
+    },
+    {
+      "id": "osm-way-486875116",
+      "name": "Convento Franciscano de Nossa Senhora do Amparo",
+      "city": "São Sebastião",
+      "category": "arquitetura",
+      "latitude": -23.7607316,
+      "longitude": -45.4097015,
+      "address": "Praça Lourenço Lovisi, São Francisco",
+      "tags": ["monastery"],
+      "source": "https://www.openstreetmap.org/way/486875116"
+    },
+    {
+      "id": "osm-way-1117474917",
+      "name": "Fundação Mar Museu de Historia",
+      "city": "São Sebastião",
+      "category": "cultura",
+      "latitude": -23.8226613,
+      "longitude": -45.4144342,
+      "address": "Rua Vereador Antônio Borges, 1905, Balneário dos Trabalhadores",
+      "tags": ["museu"],
+      "source": "https://www.openstreetmap.org/way/1117474917"
+    },
+    {
+      "id": "osm-way-217996881",
+      "name": "Praia Brava",
+      "city": "São Sebastião",
+      "category": "praia",
+      "latitude": -23.7981598,
+      "longitude": -45.611437,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/217996881"
+    },
+    {
+      "id": "osm-way-218658592",
+      "name": "Praia Brava",
+      "city": "São Sebastião",
+      "category": "praia",
+      "latitude": -23.7681782,
+      "longitude": -45.7970928,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/218658592"
+    },
+    {
+      "id": "osm-way-218017283",
+      "name": "Praia Calhetas",
+      "city": "São Sebastião",
+      "category": "praia",
+      "latitude": -23.8312849,
+      "longitude": -45.5214855,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/218017283"
+    },
+    {
+      "id": "osm-way-217996877",
+      "name": "Praia Camburi",
+      "city": "São Sebastião",
+      "category": "praia",
+      "latitude": -23.7780348,
+      "longitude": -45.6528014,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/217996877"
+    },
+    {
+      "id": "osm-way-217996880",
+      "name": "Praia das Conchas",
+      "city": "São Sebastião",
+      "category": "praia",
+      "latitude": -23.7731523,
+      "longitude": -45.7161676,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/217996880"
+    },
+    {
+      "id": "osm-node-1409664893",
+      "name": "Praia de Boracéia",
+      "city": "São Sebastião",
+      "category": "praia",
+      "latitude": -23.756875,
+      "longitude": -45.8389194,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/node/1409664893"
+    },
+    {
+      "id": "osm-way-217996889",
+      "name": "Praia de Camburizinho",
+      "city": "São Sebastião",
+      "category": "praia",
+      "latitude": -23.7776171,
+      "longitude": -45.6446767,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/217996889"
+    },
+    {
+      "id": "osm-relation-9678512",
+      "name": "Praia de Guaecá",
+      "city": "São Sebastião",
+      "category": "praia",
+      "latitude": -23.8260835,
+      "longitude": -45.4494371,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/9678512"
+    },
+    {
+      "id": "osm-relation-9678518",
+      "name": "Praia de Paúba",
+      "city": "São Sebastião",
+      "category": "praia",
+      "latitude": -23.8027958,
+      "longitude": -45.5526739,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/9678518"
+    },
+    {
+      "id": "osm-relation-9678517",
+      "name": "Praia de Santiago",
+      "city": "São Sebastião",
+      "category": "praia",
+      "latitude": -23.8107575,
+      "longitude": -45.5418097,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/9678517"
+    },
+    {
+      "id": "osm-relation-4812924",
+      "name": "Praia do Engenho",
+      "city": "São Sebastião",
+      "category": "praia",
+      "latitude": -23.7641524,
+      "longitude": -45.7818589,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/4812924"
+    },
+    {
+      "id": "osm-relation-9678510",
+      "name": "Praia Grande",
+      "city": "São Sebastião",
+      "category": "praia",
+      "latitude": -23.8232412,
+      "longitude": -45.4149908,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/9678510"
+    },
+    {
+      "id": "osm-relation-9678509",
+      "name": "Praia Preta",
+      "city": "São Sebastião",
+      "category": "praia",
+      "latitude": -23.8213418,
+      "longitude": -45.4105122,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/9678509"
+    },
+    {
+      "id": "osm-way-217996885",
+      "name": "Praia Preta",
+      "city": "São Sebastião",
+      "category": "praia",
+      "latitude": -23.7717659,
+      "longitude": -45.7141373,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/217996885"
+    },
+    {
+      "id": "osm-node-5296580020",
+      "name": "Museu do Automóvel",
+      "city": "Ubatuba",
+      "category": "cultura",
+      "latitude": -23.4460843,
+      "longitude": -45.0691632,
+      "tags": ["museu"],
+      "source": "https://www.openstreetmap.org/node/5296580020"
+    },
+    {
+      "id": "osm-node-4557193561",
+      "name": "Museu Filhos da Ilha",
+      "city": "Ubatuba",
+      "category": "cultura",
+      "latitude": -23.5395165,
+      "longitude": -45.0666423,
+      "tags": ["museu"],
+      "source": "https://www.openstreetmap.org/node/4557193561"
+    },
+    {
+      "id": "osm-node-5001008327",
+      "name": "Museu Histórico Washington de Oliveira",
+      "city": "Ubatuba",
+      "category": "cultura",
+      "latitude": -23.4325064,
+      "longitude": -45.0722123,
+      "tags": ["museu", "building"],
+      "source": "https://www.openstreetmap.org/node/5001008327"
+    },
+    {
+      "id": "osm-relation-7570104",
+      "name": "Praia Brava",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.3980266,
+      "longitude": -44.9870329,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/7570104"
+    },
+    {
+      "id": "osm-way-473799585",
+      "name": "Praia Brava da Fortaleza",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.5204177,
+      "longitude": -45.1662549,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/473799585"
+    },
+    {
+      "id": "osm-relation-7570171",
+      "name": "Praia da Almada",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.371588,
+      "longitude": -44.9501772,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/7570171"
+    },
+    {
+      "id": "osm-relation-7572661",
+      "name": "Praia da Espia",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.3642315,
+      "longitude": -44.8874232,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/7572661"
+    },
+    {
+      "id": "osm-relation-7560180",
+      "name": "Praia da Ponta Aguda",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.5883642,
+      "longitude": -45.2656576,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/7560180"
+    },
+    {
+      "id": "osm-relation-7785033",
+      "name": "Praia da Sununga",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.5093806,
+      "longitude": -45.1325543,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/7785033"
+    },
+    {
+      "id": "osm-way-470483757",
+      "name": "Praia de Fora",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.5346161,
+      "longitude": -45.0431663,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/470483757"
+    },
+    {
+      "id": "osm-relation-7573250",
+      "name": "Praia de Itamambuca",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.4014782,
+      "longitude": -45.0015302,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/7573250"
+    },
+    {
+      "id": "osm-way-159308991",
+      "name": "Praia de Santa Rita",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.4938261,
+      "longitude": -45.1027794,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/159308991"
+    },
+    {
+      "id": "osm-way-159308960",
+      "name": "Praia do Alto",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.4142233,
+      "longitude": -45.0230258,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/159308960"
+    },
+    {
+      "id": "osm-way-473799584",
+      "name": "Praia do Bonete",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.5361341,
+      "longitude": -45.1866852,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/473799584"
+    },
+    {
+      "id": "osm-way-159252747",
+      "name": "Praia do Cedro",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.4593798,
+      "longitude": -45.0348798,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/159252747"
+    },
+    {
+      "id": "osm-relation-9678733",
+      "name": "Praia do Cedro do Sul",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.5391874,
+      "longitude": -45.1692186,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/9678733"
+    },
+    {
+      "id": "osm-way-743456735",
+      "name": "Praia do Cirilo",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.3592838,
+      "longitude": -44.8707877,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/743456735"
+    },
+    {
+      "id": "osm-relation-7785037",
+      "name": "Praia do Costa",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.5159666,
+      "longitude": -45.1661306,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/7785037"
+    },
+    {
+      "id": "osm-relation-18697865",
+      "name": "Praia do Deserto",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.5397435,
+      "longitude": -45.1706097,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/18697865"
+    },
+    {
+      "id": "osm-way-1344903475",
+      "name": "Praia do Engenho",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.535988,
+      "longitude": -45.0621442,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/1344903475"
+    },
+    {
+      "id": "osm-way-324387016",
+      "name": "Praia do Flamenguinho",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.516794,
+      "longitude": -45.1087079,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/324387016"
+    },
+    {
+      "id": "osm-way-159251976",
+      "name": "Praia do Itaguá",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.4582119,
+      "longitude": -45.0574618,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/159251976"
+    },
+    {
+      "id": "osm-way-470483754",
+      "name": "Praia do Leste",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.5347692,
+      "longitude": -45.045197,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/470483754"
+    },
+    {
+      "id": "osm-way-161129637",
+      "name": "Praia do Meio",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.3632975,
+      "longitude": -44.9478728,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/161129637"
+    },
+    {
+      "id": "osm-way-1123894664",
+      "name": "Praia do Mocó",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.5127371,
+      "longitude": -45.1695572,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/1123894664"
+    },
+    {
+      "id": "osm-way-1247741871",
+      "name": "Praia do Perequê-Açu",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.4230298,
+      "longitude": -45.0636164,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/1247741871"
+    },
+    {
+      "id": "osm-relation-7573247",
+      "name": "Praia Do Português",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.3929559,
+      "longitude": -44.9710771,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/7573247"
+    },
+    {
+      "id": "osm-way-471177369",
+      "name": "Praia do Presídio",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.5390475,
+      "longitude": -45.0652645,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/471177369"
+    },
+    {
+      "id": "osm-relation-7573249",
+      "name": "Praia do Prumirim",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.3789195,
+      "longitude": -44.9580207,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/7573249"
+    },
+    {
+      "id": "osm-node-10278141510",
+      "name": "Praia do Pulso",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.5564607,
+      "longitude": -45.2202544,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/node/10278141510"
+    },
+    {
+      "id": "osm-way-523092623",
+      "name": "Praia do Saco das Bananas",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.5818123,
+      "longitude": -45.2279932,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/523092623"
+    },
+    {
+      "id": "osm-way-471177368",
+      "name": "Praia do Sapateiro",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.5390512,
+      "longitude": -45.0673662,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/471177368"
+    },
+    {
+      "id": "osm-relation-7559707",
+      "name": "Praia do Simão (ou Praia Brava do Frade)",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.5849953,
+      "longitude": -45.2384195,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/7559707"
+    },
+    {
+      "id": "osm-way-470483750",
+      "name": "Praia do Sul",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.5459155,
+      "longitude": -45.0777972,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/470483750"
+    },
+    {
+      "id": "osm-way-523086020",
+      "name": "Praia Mansa",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.5914577,
+      "longitude": -45.2613541,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/523086020"
+    },
+    {
+      "id": "osm-way-259273818",
+      "name": "Praia Saco da Mãe Maria",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.4224783,
+      "longitude": -45.0426185,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/259273818"
+    },
+    {
+      "id": "osm-way-159308909",
+      "name": "Praia Vermelha do Centro",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.4635258,
+      "longitude": -45.0491353,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/159308909"
+    },
+    {
+      "id": "osm-relation-7569970",
+      "name": "Prainha",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.4313648,
+      "longitude": -45.065189,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/7569970"
+    },
+    {
+      "id": "osm-way-1344905218",
+      "name": "Prainha do Cais",
+      "city": "Ubatuba",
+      "category": "praia",
+      "latitude": -23.4515966,
+      "longitude": -45.0462561,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/1344905218"
+    },
+    {
+      "id": "osm-node-5862182186",
+      "name": "Ruínas da Lagoinha",
+      "city": "Ubatuba",
+      "category": "arquitetura",
+      "latitude": -23.5082475,
+      "longitude": -45.1992911,
+      "tags": ["ruins"],
+      "source": "https://www.openstreetmap.org/node/5862182186"
+    },
+    {
+      "id": "osm-way-471177371",
+      "name": "Ruínas do Presídio",
+      "city": "Ubatuba",
+      "category": "arquitetura",
+      "latitude": -23.5398594,
+      "longitude": -45.0660767,
+      "tags": ["ruins"],
+      "source": "https://www.openstreetmap.org/way/471177371"
+    },
+    {
+      "id": "osm-node-6414756848",
+      "name": "Museu Náutico - Antiga Cadeia",
+      "city": "Ilhabela",
+      "category": "cultura",
+      "latitude": -23.7790027,
+      "longitude": -45.3582396,
+      "address": "Praça Coronel Júlio de Moura Negrão, Vila",
+      "tags": ["museu"],
+      "source": "https://www.openstreetmap.org/node/6414756848"
+    },
+    {
+      "id": "osm-way-724106937",
+      "name": "Museu Nautico de Ilhabela",
+      "city": "Ilhabela",
+      "category": "cultura",
+      "latitude": -23.8332944,
+      "longitude": -45.3609155,
+      "tags": ["museu"],
+      "source": "https://www.openstreetmap.org/way/724106937"
+    },
+    {
+      "id": "osm-way-1541067476",
+      "name": "Praia Brava",
+      "city": "Ilhabela",
+      "category": "praia",
+      "latitude": -23.8414733,
+      "longitude": -45.4017234,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/1541067476"
+    },
+    {
+      "id": "osm-relation-10411976",
+      "name": "Praia da Armação",
+      "city": "Ilhabela",
+      "category": "praia",
+      "latitude": -23.7385238,
+      "longitude": -45.345541,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/10411976"
+    },
+    {
+      "id": "osm-relation-7578010",
+      "name": "Praia da Figueira",
+      "city": "Ilhabela",
+      "category": "praia",
+      "latitude": -23.8841052,
+      "longitude": -45.2775649,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/7578010"
+    },
+    {
+      "id": "osm-node-4742268683",
+      "name": "Praia da Guarapocaia",
+      "city": "Ilhabela",
+      "category": "praia",
+      "latitude": -23.7476252,
+      "longitude": -45.3477184,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/node/4742268683"
+    },
+    {
+      "id": "osm-node-4742277802",
+      "name": "Praia da Siriúba",
+      "city": "Ilhabela",
+      "category": "praia",
+      "latitude": -23.7539953,
+      "longitude": -45.3493138,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/node/4742277802"
+    },
+    {
+      "id": "osm-relation-7572827",
+      "name": "Praia das Enchovas",
+      "city": "Ilhabela",
+      "category": "praia",
+      "latitude": -23.9122897,
+      "longitude": -45.3244591,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/7572827"
+    },
+    {
+      "id": "osm-way-500582263",
+      "name": "Praia das Pedras Miúdas",
+      "city": "Ilhabela",
+      "category": "praia",
+      "latitude": -23.8302596,
+      "longitude": -45.3903278,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/500582263"
+    },
+    {
+      "id": "osm-relation-10411971",
+      "name": "Praia de Fora",
+      "city": "Ilhabela",
+      "category": "praia",
+      "latitude": -23.7675505,
+      "longitude": -45.3514672,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/10411971"
+    },
+    {
+      "id": "osm-relation-10411981",
+      "name": "Praia do Arrozal",
+      "city": "Ilhabela",
+      "category": "praia",
+      "latitude": -23.7506167,
+      "longitude": -45.3490198,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/10411981"
+    },
+    {
+      "id": "osm-relation-7572829",
+      "name": "Praia do Bonete",
+      "city": "Ilhabela",
+      "category": "praia",
+      "latitude": -23.9176978,
+      "longitude": -45.3449974,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/7572829"
+    },
+    {
+      "id": "osm-way-758118204",
+      "name": "Praia do Itaguassu",
+      "city": "Ilhabela",
+      "category": "praia",
+      "latitude": -23.8023085,
+      "longitude": -45.365063,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/758118204"
+    },
+    {
+      "id": "osm-way-689645582",
+      "name": "Praia do oscar",
+      "city": "Ilhabela",
+      "category": "praia",
+      "latitude": -23.840171,
+      "longitude": -45.4005105,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/689645582"
+    },
+    {
+      "id": "osm-relation-10411977",
+      "name": "Praia do Pinto",
+      "city": "Ilhabela",
+      "category": "praia",
+      "latitude": -23.7415805,
+      "longitude": -45.3485222,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/10411977"
+    },
+    {
+      "id": "osm-way-684599235",
+      "name": "Praia do Portinho",
+      "city": "Ilhabela",
+      "category": "praia",
+      "latitude": -23.8437287,
+      "longitude": -45.4044485,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/684599235"
+    },
+    {
+      "id": "osm-way-758118210",
+      "name": "Praia do Veloso",
+      "city": "Ilhabela",
+      "category": "praia",
+      "latitude": -23.8702435,
+      "longitude": -45.4350588,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/way/758118210"
+    },
+    {
+      "id": "osm-relation-10411979",
+      "name": "Praia do Viana",
+      "city": "Ilhabela",
+      "category": "praia",
+      "latitude": -23.7597663,
+      "longitude": -45.3507968,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/10411979"
+    },
+    {
+      "id": "osm-relation-10411983",
+      "name": "Praia do Viana",
+      "city": "Ilhabela",
+      "category": "praia",
+      "latitude": -23.7582243,
+      "longitude": -45.3511092,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/10411983"
+    },
+    {
+      "id": "osm-relation-7578744",
+      "name": "Praia dos Barreiros",
+      "city": "Ilhabela",
+      "category": "praia",
+      "latitude": -23.7633798,
+      "longitude": -45.3492746,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/relation/7578744"
+    },
+    {
+      "id": "osm-node-10595047068",
+      "name": "Praia Mansa",
+      "city": "Ilhabela",
+      "category": "praia",
+      "latitude": -23.8682468,
+      "longitude": -45.2904658,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/node/10595047068"
+    },
+    {
+      "id": "osm-node-3780637707",
+      "name": "Praia Vermelha",
+      "city": "Ilhabela",
+      "category": "praia",
+      "latitude": -23.8725152,
+      "longitude": -45.2899544,
+      "tags": ["praia"],
+      "source": "https://www.openstreetmap.org/node/3780637707"
+    }
+  ]
+}

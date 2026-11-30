@@ -2,17 +2,16 @@ import React, { useState } from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { router } from "expo-router";
 import { useData } from "../store";
-import { places } from "../data/places";
 import { Button, Heading, Page } from "../components/ui";
 
 export default function PassportScreen() {
-  const { data, ready, error, update } = useData();
+  const { data, ready, error, update, catalog } = useData();
   const [removing, setRemoving] = useState<string | null>(null);
   const [confirm, setConfirm] = useState<string | null>(null);
   const [message, setMessage] = useState("");
   const visits = Object.entries(data.visits)
     .flatMap(([id, visit]) => {
-      const place = places.find((p) => p.id === id);
+      const place = catalog.find((p) => p.id === id);
       return place ? [{ place, visit }] : [];
     })
     .sort(
@@ -102,10 +101,15 @@ export default function PassportScreen() {
                 </View>
                 <Pressable
                   accessibilityRole="link"
-                  onPress={() => router.push(`/place/${place.id}`)}
+                  onPress={() =>
+                    router.push(`/place/${encodeURIComponent(place.id)}`)
+                  }
                 >
                   <Text style={s.title}>{place.name} ↗</Text>
                 </Pressable>
+                {place.dataOrigin === "openstreetmap" && (
+                  <Text style={s.copy}>OpenStreetMap · não revisado</Text>
+                )}
                 <Text style={s.copy}>
                   {place.neighborhood} · {place.city}
                 </Text>

@@ -16,6 +16,7 @@ const server = http.createServer((req, res) => {
     const pathname = decodeURIComponent(
       new URL(req.url, "http://localhost").pathname,
     );
+    if (pathname === "/api/places") { require("../api/places.js")(req,res); return; }
     let file = path.resolve(root, "." + pathname);
     if (file !== root && !file.startsWith(root + path.sep)) {
       res.writeHead(403).end();

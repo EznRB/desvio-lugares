@@ -1,5 +1,8 @@
 import { coastalPlaces } from "./coastal-places.ts";
 import type { Place } from "../domain.ts";
+import openSnapshot from "./open-places.json" with { type: "json" };
+import { parseOpenCatalog } from "./open-catalog.ts";
+export const bundledOpenCatalog = parseOpenCatalog(openSnapshot);
 
 // Durations and map pins are editorial estimates. Confirm opening conditions with each official source.
 export const legacyPlaces: Place[] = [
@@ -133,5 +136,11 @@ export const legacyPlaces: Place[] = [
 ];
 
 // Keep legacy IDs available so existing favorites, routes and visits survive the new focus.
-export const places: Place[] = [...coastalPlaces, ...legacyPlaces];
+export const places: Place[] = [
+  ...new Map(
+    [...coastalPlaces, ...bundledOpenCatalog.places, ...legacyPlaces].map(
+      (place) => [place.id, place],
+    ),
+  ).values(),
+];
 export { coastalPlaces };

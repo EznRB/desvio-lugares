@@ -16,7 +16,7 @@ Projeto acadêmico original de guia pessoal do Litoral Norte, com Expo e React N
 
 ### Problema e público
 
-Estudantes e moradores querem um passeio cultural ou ao ar livre sem navegar por listas enormes. Reunir história curta, endereço, fonte oficial e uma lista pessoal ajuda a decidir e lembrar o que visitar. A descoberta reúne 12 lugares reais: três em cada cidade de Caraguatatuba, São Sebastião, Ubatuba e Ilhabela. Não pretende representar todos os atrativos nem prometer lugares secretos.
+Estudantes e moradores querem um passeio cultural ou ao ar livre sem navegar por listas enormes. Reunir história curta, endereço, fonte oficial e uma lista pessoal ajuda a decidir e lembrar o que visitar. A descoberta editorial reúne 12 lugares reais, três em cada cidade de Caraguatatuba, São Sebastião, Ubatuba e Ilhabela; o catálogo virtualizado acrescenta 92 registros OSM, totalizando 104 documentos regionais. Não pretende representar todos os atrativos nem prometer lugares secretos.
 
 **Persona ilustrativa, não entrevistada:** Júlia, 21 anos, estudante e moradora de Caraguatatuba, quer conhecer a própria cidade e planejar um passeio nas cidades vizinhas de São Sebastião, Ubatuba ou Ilhabela. Deseja guardar opções, ordenar paradas e anotar lembranças sem criar conta. Essa hipótese precisa de validação com usuários; não há ganho de tempo medido.
 
@@ -24,7 +24,7 @@ Estudantes e moradores querem um passeio cultural ou ao ar livre sem navegar por
 
 “Faça um pequeno desvio na rotina.” Escolha de cidade, busca por nome/bairro/cidade, categoria Praias e descoberta editorial, favoritos, roteiro de até seis paradas e passaporte privado com notas de até 280 caracteres compõem um fluxo individual. O celular acompanha o passeio: GPS oferece proximidade/verificação de posição, câmera registra lembrança e haptics confirma interação. Visita manual tem identificação própria e não simula GPS.
 
-A camada mobile foi criada para este projeto. A versão web tem mapa Leaflet/OSM e layout editorial; não substitui os recursos físicos nativos. Assets são empacotados no aplicativo. Web exige primeira abertura online e não garante hard reload offline; mapas e links externos dependem de conexão. Sem backend, conta ou sincronização: o recorte evita coleta remota desnecessária e simplifica uso individual. Limpar armazenamento/desinstalar pode apagar dados.
+A camada mobile foi criada para este projeto. A versão web tem mapa Leaflet/OSM e layout editorial; não substitui os recursos físicos nativos. Assets são empacotados no aplicativo. Web exige primeira abertura online e não garante hard reload offline; mapas e links externos dependem de conexão. Sem conta ou banco de dados pessoais: favoritos e passaporte permanecem locais, enquanto uma API pública de leitura distribui o snapshot do catálogo. Não há sincronização de dados pessoais. Limpar armazenamento/desinstalar pode apagar dados.
 
 ## 2. O grupo de desenvolvimento
 
@@ -49,7 +49,7 @@ Ajustar às pessoas reais. Não fabricar autoria ou histórico de commits. Cada 
 | Hardware | Preencher | GPS, câmera, arquivos e permissões |
 | QA/documentação | Preencher | Testes, evidências, README e PDF |
 
-Não há API/banco remoto a atribuir; os dados pessoais são locais. A integração de mapas é serviço externo. Gestão proposta: dividir tarefas com aceite, implementar incrementos, revisar, testar e registrar evidências. **Relato real da squad:** preencher datas, ferramenta, decisões e links de commits/PRs após a execução efetiva. A tabela não comprova trabalho já feito.
+A API pública GET /api/places distribui snapshot somente em leitura, com filtros city, q e limit; não há banco remoto de dados pessoais. Atribuir responsáveis reais também pelo importador, API e índice semântico, sem preencher nomes fictícios. A integração de mapas é serviço externo. Gestão proposta: dividir tarefas com aceite, implementar incrementos, revisar, testar e registrar evidências. **Relato real da squad:** preencher datas, ferramenta, decisões e links de commits/PRs após a execução efetiva. A tabela não comprova trabalho já feito.
 
 ## 3. Desafios no desenvolvimento
 
@@ -100,10 +100,10 @@ Atlas Obscura combina mapa, histórias, listas e registro de lugares visitados. 
 
 | Dimensão | Google Maps | Atlas Obscura | Desvio |
 | --- | --- | --- | --- |
-| Recorte | Navegação/descoberta ampla | Descobertas e histórias | 12 lugares do Litoral Norte |
+| Recorte | Navegação/descoberta ampla | Descobertas e histórias | 12 editoriais + 92 OSM |
 | Guardar | Listas | Listas e visitados | Favoritos/roteiro/passaporte |
 | Navegação | Serviço próprio anunciado | Mapa anunciado | Google Maps em modo carro |
-| Dados pessoais | Serviço de conta | Recursos de comunidade | Locais, sem conta/backend |
+| Dados pessoais | Serviço de conta | Recursos de comunidade | Dados pessoais locais; API pública de catálogo |
 
 ### Críticas públicas e limites
 
@@ -127,7 +127,7 @@ O diferencial pretendido é um fluxo pessoal curto, em português, com curadoria
 | Recursos nativos | 15% | GPS, câmera, haptics e persistência demonstrados em aparelho |
 | GitHub/README | 10% | Instruções, galeria real, .gitignore e commits reais do grupo |
 
-Prazo do enunciado: 07/12 às 23h59; confirmar o ano com o professor. Entregar link de repositório acessível e PDF. Publicação confirmada: [aplicação HTTPS](https://desvio-lugares.vercel.app) e [repositório público](https://github.com/EznRB/desvio-lugares). Rotas de início, lugar, roteiro, passaporte e créditos responderam HTTP 200; o fluxo regional remoto aprovou 44 verificações, sem erros de página. Evidências e versão verificada em VERIFICACAO.md. Participação real da equipe e hardware físico continuam pendentes.
+Prazo do enunciado: 07/12 às 23h59; confirmar o ano com o professor. Entregar link de repositório acessível e PDF. Publicação histórica da versão regional anterior: [aplicação HTTPS](https://desvio-lugares.vercel.app) e [repositório público](https://github.com/EznRB/desvio-lugares). Rotas de início, lugar, roteiro, passaporte e créditos responderam HTTP 200; naquela versão o fluxo regional remoto aprovou 44 verificações, sem erros de página. Evidências e versão verificada em VERIFICACAO.md. Participação real da equipe e hardware físico continuam pendentes.
 
 - [ ] Preencher integrantes, matrículas, GitHub e responsabilidades reais.
 - [ ] Validar aparelho físico conforme VALIDACAO-MOBILE.md.
@@ -147,4 +147,23 @@ O seletor de cidade delimita a descoberta e a busca inclui município. Roteiros 
 
 As seis entradas anteriores de São Paulo continuam no acervo por compatibilidade com links e dados pessoais, mas ficam fora do Descobrir regional. Preservar favoritos, roteiros e passaporte evita perda de histórico na evolução do catálogo. FONTES-LITORAL.md documenta as fontes e condições variáveis: gratuidades de praias referem-se somente à areia; serviços/transporte são independentes. Não são informados horários ou balneabilidade em tempo real.
 
-A versão regional aprovou 44 verificações E2E remotas sem erros, incluindo detalhes das quatro cidades. Deploy 086b6bd Ready: [implantação](https://desvio-lugares-mm054oz75-eznrbs-projects.vercel.app). [CI aprovada](https://github.com/EznRB/desvio-lugares/actions/runs/43529913243): instalação limpa, nove testes, TypeScript, lint, Expo Doctor e exportações Android/web. Evidências em VERIFICACAO.md. Equipe e hardware físico permanecem pendentes. O benchmark mantém a pesquisa anterior, sem superioridade regional comprovada.
+A versão regional anterior aprovou 44 verificações E2E remotas sem erros, incluindo detalhes das quatro cidades. Deploy 086b6bd Ready: [implantação](https://desvio-lugares-mm054oz75-eznrbs-projects.vercel.app). [CI aprovada](https://github.com/EznRB/desvio-lugares/actions/runs/43529913243): instalação limpa, nove testes, TypeScript, lint, Expo Doctor e exportações Android/web. Evidências em VERIFICACAO.md. Equipe e hardware físico permanecem pendentes.
+
+
+## Evolução de catálogo e IA - 29/11/2026
+
+### Motivação e diferenciação
+
+O catálogo virtualizado /catalog amplia a descoberta com 92 registros comunitários OSM além dos 12 editoriais. A distribuição do snapshot é Caraguatatuba 11, São Sebastião 18, Ubatuba 41 e Ilhabela 22. Não é inventário completo nem garantia de visitação. O benchmark anterior continua válido como comparação de propostas, sem nova pesquisa ou superioridade comprovada. O diferencial pretendido passa a incluir busca semântica local no navegador, sem gerar histórias ou condições de visita.
+
+### Implementação e desafios reais
+
+O importador usa Overpass e identidade/geometria municipal IBGE, preservando namespaces OSM e snapshot anterior quando a atualização falha. Endpoints públicos podem expirar e aplicar limites; fontes e critérios estão em DADOS-ABERTOS.md. GET /api/places é uma API pública de leitura do snapshot, não de notas/fotos do usuário.
+
+Foi gerado e verificado um índice real com embeddings de 104 documentos em public/ai/index.json. A busca compara significado usando MiniLM multilíngue, executado em Web Worker/WASM por Transformers.js 3.8.1. Modelo Xenova/paraphrase-multilingual-MiniLM-L12-v2, Apache-2.0, revisão fixada 2c4055b12046f11709e9df2c122e59ffbdc2f900. Regenerar o índice depois de atualizar dados evita pesquisar sobre um catálogo antigo.
+
+O primeiro uso baixa aproximadamente 150 MB; memória, conectividade e compatibilidade do navegador são limites concretos. Inferência ocorre localmente; arquivos do modelo são baixados de terceiros e o cache não é garantido. A IA recupera lugares existentes por similaridade, não confirma fatos atuais nem inventa respostas. No Expo Go há catálogo/cache e busca textual, com link para IA web; não há inferência nativa alegada.
+
+### Grupo e verificação
+
+A equipe deve preencher responsáveis reais por importação, API, embeddings e validação de plataformas, além dos papéis anteriores. Nenhum nome, matrícula, contribuição ou teste físico é presumido. Testes finais da evolução estão em andamento; resultados e deploy atuais devem ser conferidos em VERIFICACAO.md. Aprovações históricas não substituem novos gates. Equipe, matriz de responsabilidades real e Expo Go em aparelho continuam pendentes.

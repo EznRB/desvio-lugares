@@ -2,14 +2,13 @@ import React from "react";
 import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import { router } from "expo-router";
 import { useData } from "../store";
-import { places } from "../data/places";
 import { cover, contextualCaption } from "../images";
 import { Button, Heading, Page } from "../components/ui";
 
 export default function SavedScreen() {
-  const { data, ready, error } = useData();
+  const { data, ready, error, catalog } = useData();
   const saved = data.favorites.flatMap((id) => {
-    const place = places.find((p) => p.id === id);
+    const place = catalog.find((p) => p.id === id);
     return place ? [place] : [];
   });
   return (
@@ -52,14 +51,32 @@ export default function SavedScreen() {
                     key={place.id}
                     accessibilityRole="link"
                     accessibilityLabel={`Conhecer ${place.name}`}
-                    onPress={() => router.push(`/place/${place.id}`)}
+                    onPress={() =>
+                      router.push(`/place/${encodeURIComponent(place.id)}`)
+                    }
                     style={s.card}
                   >
-                    <Image
-                      source={cover(place.id)}
-                      style={s.image}
-                      accessibilityLabel={place.name}
-                    />
+                    {cover(place.id) ? (
+                      <Image
+                        source={cover(place.id)}
+                        style={s.image}
+                        accessibilityLabel={place.name}
+                      />
+                    ) : (
+                      <View
+                        accessibilityLabel={`Sem fotografia de ${place.name}`}
+                        style={[
+                          s.image,
+                          {
+                            backgroundColor: "#E4E7DF",
+                            alignItems: "center",
+                            justifyContent: "center",
+                          },
+                        ]}
+                      >
+                        <Text style={s.copy}>Sem fotografia disponível</Text>
+                      </View>
+                    )}
                     <View style={s.content}>
                       {contextualCaption(place.id) && (
                         <Text style={s.copy}>
@@ -76,10 +93,16 @@ export default function SavedScreen() {
                       </Text>
                       <View style={s.bottom}>
                         <Text style={s.copy}>
-                          {place.duration} min · {place.priceLabel}
+                          {place.duration > 0
+                            ? `${place.duration} min`
+                            : "Duração não informada"}{" "}
+                          · {place.priceLabel}
                         </Text>
                         <Text style={s.arrow}>↗</Text>
                       </View>
+                      {place.dataOrigin === "openstreetmap" && (
+                        <Text style={s.copy}>OpenStreetMap · não revisado</Text>
+                      )}
                     </View>
                   </Pressable>
                 ))}

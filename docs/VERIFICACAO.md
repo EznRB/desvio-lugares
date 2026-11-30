@@ -1,5 +1,17 @@
 # Verificação — Desvio Litoral Norte
 
+## Atualização de 29/11/2026 — dados abertos e IA
+
+26 testes aprovados, TypeScript e lint sem erros. Exportações web e Android geradas. O catálogo ampliado reúne104 lugares (12 editoriais +92 OSM) e usa FlatList com janela virtualizada:6 cartões montados inicialmente e15 após rolar, em vez dos104 simultâneos.
+
+Os44 cenários anteriores de navegador passaram;12 cenários novos confirmaram API e suas restrições, contagem das quatro cidades, filtros, fonte dos registros, atualização/cache, favoritos após reabertura, respostas indisponíveis/inválidas sem perda de dados e viewport390px sem overflow. Busca MiniLM real executada no navegador: consulta em português pela interface e consulta restrita a IDs de Ubatuba aprovadas. Nenhum resultado de IA foi simulado. Primeiro uso requer download de cerca de150MB; não há promessa de inferência nativa ou funcionamento offline antes do download.
+
+Reprodução adicional: `node scripts/e2e-catalog.cjs` e `node scripts/e2e-ai.cjs`, com preview ativo (`npm run preview`). Variável BASE_URL seleciona publicação. Logs integrais locais `logs/final-*` e `logs/catalog-e2e.json`; evidências visuais em logs. PDF final atualizado,7 páginas renderizadas e inspecionadas. Teste físico e identificação/contribuições da equipe continuam pendentes; consulte a auditoria datada.
+
+O registro abaixo é histórico e suas contagens referem-se à seleção editorial anterior.
+
+Compatibilidade atual: Expo58.1.0, FileSystem58.0.15, Location58.0.23 e Router58.0.33 alinhados pelo Expo CLI. Doctor20/20 aprovado após o alinhamento; verificações finais executadas com Node24.22.2. `npm audit` registrou8 avisos moderados e nenhum alto/crítico (cadeias de fingerprint/minimatch e ferramentas TypeScript/ESLint). Não foi aplicado `audit fix --force`: a proposta para Expo é um downgrade incompatível para52.0.49. Relatório integral local `logs/final-npm-audit.json`; Doctor aprovado não significa ausência desses avisos.
+
 Registro de 13/11/2026. Código regional validado no commit `086b6bd`. Node24; Chrome desktop1440×1000 e viewport mobile390×844. Logs integrais locais em logs/ (ignorados no Git).
 
 | Verificação executada | Resultado |

@@ -20,14 +20,17 @@ const images: Record<string, ImageSourcePropType> = {
   "jardim-botanico": require("../assets/garden.jpg"),
   "museu-lasar-segall": require("../assets/art.jpg"),
 };
-export const cover = (id: string): ImageSourcePropType => images[id] ?? hero;
+export const cover = (id: string): ImageSourcePropType | undefined =>
+  images[id];
 
 export const contextualCaption = (id: string): string | undefined =>
   id === "caragua-mococa"
     ? "Imagem contextual: Baía de Caraguatatuba vista de Massaguaçu; não retrata a Mococa."
     : undefined;
 export const photoCaption = (id: string): string =>
-  contextualCaption(id) ??
-  (id === "caragua-macc"
-    ? "Detalhe do acervo do MACC · fotografia de arquivo; créditos no rodapé."
-    : "Fotografia de arquivo do local · créditos no rodapé.");
+  !images[id]
+    ? "Sem fotografia disponível para este lugar."
+    : (contextualCaption(id) ??
+      (id === "caragua-macc"
+        ? "Detalhe do acervo do MACC · fotografia de arquivo; créditos no rodapé."
+        : "Fotografia de arquivo do local · créditos no rodapé."));
