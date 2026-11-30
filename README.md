@@ -6,6 +6,8 @@
 
 **Acesso rápido:** [Aplicação](https://desvio-lugares.vercel.app) · [Catálogo e IA](https://desvio-lugares.vercel.app/catalog) · [PDF dos quatro pilares](docs/ENTREGA.pdf) · [Guia de entrega](ENTREGA.md) · [Auditoria dos requisitos](docs/AUDITORIA-REQUISITOS-2026-11-29.md)
 
+**Entrega — enunciado atualizado:** 30/11, às 23h59. Enviar o link do repositório e o PDF dos quatro pilares. [Arquivos e checklist](ENTREGA.md).
+
 > **Situação acadêmica:** implementação e verificações técnicas documentadas. Autoria individual declarada abaixo. Identificação acadêmica preenchida. Validação em aparelho físico e confirmação do formato individual com o professor ainda estão pendentes. A demonstração web não substitui a avaliação no Expo Go.
 
 ## Executar

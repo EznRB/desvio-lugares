@@ -1,5 +1,8 @@
 # Auditoria dos requisitos — Desvio — 29/11/2026
 
+> **Atualização de 30/11/2026:** o novo enunciado antecipa a entrega para **30/11, às 23h59**. A data 07/12 mencionada na auditoria original abaixo está superada. A nova versão mantém GitHub + PDF, teste físico e exigência de trabalho em grupo. Código e documentação técnica têm evidências de verificação; teste físico e aceitação da autoria individual continuam sem comprovação. A publicação dos arquivos não equivale à submissão ao professor.
+
+
 ## Escopo e interpretação
 
 Fonte: attachment `Texto colado.txt` fornecido pelo professor (seções 1–9), ignorando espaços em branco. Inspeção da base **96e307b29dc9ddacfb9763d71a9cad14bedf8a73**, anterior às alterações de API/IA de 29/11. Este documento não certifica alterações posteriores, produção atual, autoria, domínio do código pelos alunos ou hardware. Referências `arquivo:linha` são dessa base.

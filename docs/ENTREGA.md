@@ -4,6 +4,8 @@
 
 **Atualizado em:** 30/11/2026
 
+**Prazo de entrega (novo enunciado):** 30/11, às 23h59
+
 **Disciplina:** Mobile
 
 **Professor:** Luan Dantas — [luanhsd](https://github.com/luanhsd)
@@ -138,7 +140,7 @@ O diferencial pretendido é um fluxo pessoal curto, em português, com curadoria
 | Recursos nativos | 15% | GPS, câmera, haptics e persistência demonstrados em aparelho |
 | GitHub/README | 10% | Instruções, galeria real, .gitignore e commits reais do grupo |
 
-Prazo do enunciado: 07/12 às 23h59; confirmar o ano com o professor. Entregar link de repositório acessível e PDF. Publicação histórica da versão regional anterior: [aplicação HTTPS](https://desvio-lugares.vercel.app) e [repositório público](https://github.com/EznRB/desvio-lugares). Rotas de início, lugar, roteiro, passaporte e créditos responderam HTTP 200; naquela versão o fluxo regional remoto aprovou 44 verificações, sem erros de página. Evidências e versão verificada em VERIFICACAO.md. Autoria individual declarada; Confirmação do formato individual e hardware físico continuam pendentes.
+Prazo do enunciado: 30/11 às 23h59; prazo atualizado no novo enunciado. Entregar link de repositório acessível e PDF. Publicação histórica da versão regional anterior: [aplicação HTTPS](https://desvio-lugares.vercel.app) e [repositório público](https://github.com/EznRB/desvio-lugares). Rotas de início, lugar, roteiro, passaporte e créditos responderam HTTP 200; naquela versão o fluxo regional remoto aprovou 44 verificações, sem erros de página. Evidências e versão verificada em VERIFICACAO.md. Autoria individual declarada; Confirmação do formato individual e hardware físico continuam pendentes.
 
 - [ ] Confirmar o formato individual com o professor; identificação acadêmica preenchida.
 - [ ] Validar aparelho físico conforme VALIDACAO-MOBILE.md.

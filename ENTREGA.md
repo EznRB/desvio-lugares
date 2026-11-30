@@ -1,6 +1,6 @@
 # Entrega acadêmica — Desvio
 
-Guia de conferência baseado nas seções 6, 7 e 9 do enunciado fornecido pelo professor. **Prazo informado: 07/12, às 23h59**. O texto não informa o ano, o canal de submissão nem o nome do arquivo; confirme esses detalhes no ambiente da disciplina. Não há exigência expressa de APK, ZIP, vídeo ou apresentação oral no trecho recebido.
+Guia de conferência baseado no enunciado atualizado fornecido em 30/11/2026. **Prazo informado: 30/11, às 23h59**. O canal de submissão e o nome do arquivo não são especificados no texto; confirme o local de envio no ambiente da disciplina. Não há exigência expressa de APK, ZIP, vídeo ou apresentação oral no trecho recebido.
 
 ## Os dois itens obrigatórios
 
