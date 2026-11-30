@@ -2,17 +2,24 @@
 
 **Pequenas descobertas pelo Litoral Norte.** Guia pessoal com 12 lugares editoriais e 92 registros abertos OSM em Caraguatatuba, São Sebastião, Ubatuba e Ilhabela, com curadoria, favoritos, roteiro e passaporte de visitas. Aplicativo original em React Native, Expo SDK 58, TypeScript e Expo Router; experiência web editorial e recursos móveis próprios.
 
+[![Verificar Desvio](https://github.com/EznRB/desvio-lugares/actions/workflows/ci.yml/badge.svg)](https://github.com/EznRB/desvio-lugares/actions/workflows/ci.yml)
+
+**Acesso rápido:** [Aplicação](https://desvio-lugares.vercel.app) · [Catálogo e IA](https://desvio-lugares.vercel.app/catalog) · [PDF dos quatro pilares](docs/ENTREGA.pdf) · [Guia de entrega](ENTREGA.md) · [Auditoria dos requisitos](docs/AUDITORIA-REQUISITOS-2026-11-29.md)
+
+> **Situação acadêmica:** implementação e verificações técnicas documentadas. Autoria individual declarada abaixo. Identificação acadêmica preenchida. Validação em aparelho físico e confirmação do formato individual com o professor ainda estão pendentes. A demonstração web não substitui a avaliação no Expo Go.
+
 ## Executar
 
 Requer Node.js 24, npm e Expo Go compatível com SDK 58 (ou development build compatível).
 
-```powershell
-cd "C:\Users\enzo\Desktop\dev mobile\desvio"
+```sh
+git clone https://github.com/EznRB/desvio-lugares.git
+cd desvio-lugares
 npm ci
-npm run web
+npx expo start
 ```
 
-Para celular: `npx expo start`, com computador e aparelho na mesma rede. No Windows, `./iniciar.ps1` oferece o iniciador do projeto. Verifique a versão do Expo Go em [expo.dev/go](https://expo.dev/go); exportar um bundle não gera APK nem comprova hardware.
+Leia o QR do Metro no Expo Go compatível, com computador e aparelho na mesma rede. Para a versão web, pressione `w` no terminal ou execute `npm run web`. No Windows, `./iniciar.ps1` oferece o iniciador do projeto. Verifique a versão do Expo Go em [expo.dev/go](https://expo.dev/go); exportar um bundle não gera APK nem comprova hardware.
 
 ```sh
 npm test
@@ -44,7 +51,7 @@ Capturas reais produzidas pelo QA de navegador; podem ser substituídas pela ver
 [Seletor de cidades no mobile](docs/screenshots/mobile-cities.png). A galeria atual possui cinco capturas reais; consulte também os demais arquivos em docs/screenshots.
 ![Catálogo mobile](docs/screenshots/mobile-catalog.png)
 
-**Publicado:** [Abrir Desvio](https://desvio-lugares.vercel.app) · [GitHub EznRB/desvio-lugares](https://github.com/EznRB/desvio-lugares). HTTPS, rotas diretas e 30 verificações de navegador aprovados na implantação. Evidências e limites em [VERIFICACAO.md](docs/VERIFICACAO.md).
+**Publicado:** [Abrir Desvio](https://desvio-lugares.vercel.app) · [GitHub EznRB/desvio-lugares](https://github.com/EznRB/desvio-lugares). A atualização do catálogo passou em 44 cenários anteriores e 12 novos de navegador, além da inferência real com IA. Evidências e limites em [VERIFICACAO.md](docs/VERIFICACAO.md).
 
 ## Arquitetura e dependências
 
@@ -62,18 +69,17 @@ O catálogo anterior de São Paulo permanece acessível por links, favoritos, ro
 
 **Registro histórico da versão regional anterior:** produção HTTPS e 44 verificações E2E remotas aprovadas, sem erros de página. CI aprovada com instalação limpa, nove testes, TypeScript, lint, Expo Doctor e exportações Android/web. Evidências e identificação da versão em [VERIFICACAO.md](docs/VERIFICACAO.md). Hardware físico continua pendente.
 
-## Avaliação e equipe
+## Avaliação e autoria
 
 [Quatro pilares e matriz de entrega](docs/ENTREGA.md) · [PDF](docs/ENTREGA.pdf) · [QA mobile](docs/VALIDACAO-MOBILE.md).
 
-| Nome completo | Matrícula | GitHub | Contribuição real |
+| Autor e responsável acadêmico | Matrícula (RGM) | GitHub | Desenvolvimento |
 | --- | --- | --- | --- |
-| Preencher | Preencher | Preencher URL | Preencher |
-| Preencher | Preencher | Preencher URL | Preencher |
-| Preencher | Preencher | Preencher URL | Preencher |
-| Preencher | Preencher | Preencher URL | Preencher |
+| Enzo Marcelo Ribeiro Fermiano | 43362681 | [EznRB](https://github.com/EznRB) | Projeto individual com assistência de IA |
 
-Ajustar ao grupo real. IA apoiou a implementação/documentação; os alunos precisam revisar, testar e explicar o código. Não fabricar nomes, autoria ou commits. A camada mobile foi concebida para este projeto, sem reaproveitar a do Arena. Antes da entrega, validar aparelho físico, preencher equipe, inserir evidências do aparelho e revisar o PDF.
+**Professor:** Luan Dantas — [luanhsd](https://github.com/luanhsd). Repositório público, acessível sem convite.
+
+O autor informou desenvolvimento individual com assistência de IA. A IA é ferramenta, não integrante acadêmico; a responsabilidade por revisar, compreender e demonstrar o código é do aluno. A camada mobile foi concebida para este projeto, sem reaproveitar a do Arena. O enunciado pede grupo: confirmar a aceitação do formato individual. Antes de enviar, executar QA físico e confirmar o formato individual.
 
 ## Catálogo aberto e busca semântica - 29/11/2026
 
@@ -88,4 +94,4 @@ A sincronização é uma tarefa editorial ocasional via Overpass e validação m
 
 A busca com IA funciona **somente no navegador**, por significado, com Web Worker/WASM e Transformers.js 3.8.1. Usa `Xenova/paraphrase-multilingual-MiniLM-L12-v2`, Apache-2.0, revisão fixada `2c4055b12046f11709e9df2c122e59ffbdc2f900`. O primeiro uso baixa aproximadamente 150 MB; requer rede, memória e suporte do navegador. O cache pode ser removido pelo navegador. A inferência da consulta é local; arquivos do modelo vêm de terceiros. Não enviar informações pessoais na busca.
 
-No Expo Go permanecem catálogo/cache e busca textual; a opção de IA aponta para a experiência web, sem afirmar inferência nativa. Similaridade semântica não valida horário, balneabilidade, acesso ou segurança. Falha de download/modelo não transforma busca textual em IA simulada. O estado dos testes finais e implantação desta evolução deve ser consultado em VERIFICACAO.md; a aprovação histórica de 44 casos não é evidência automática desta versão. Equipe real e QA físico continuam pendentes.
+No Expo Go permanecem catálogo/cache e busca textual; a opção de IA aponta para a experiência web, sem afirmar inferência nativa. Similaridade semântica não valida horário, balneabilidade, acesso ou segurança. Falha de download/modelo não transforma busca textual em IA simulada. O estado dos testes finais e implantação desta evolução deve ser consultado em VERIFICACAO.md; a aprovação histórica de 44 casos não é evidência automática desta versão. Autoria individual identificada; Confirmação do formato individual e QA físico continuam pendentes.

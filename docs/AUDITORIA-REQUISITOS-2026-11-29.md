@@ -101,3 +101,8 @@ Foram importados 92 registros públicos OSM, limitados aos municípios por polí
 Verificação desta atualização: 26 testes unitários aprovados; TypeScript e lint sem erros; exportações web/Android geradas;44 cenários anteriores de navegador e12 cenários novos de catálogo/API aprovados. Inferência real no navegador verificada com consultas em português e restrição dos IDs à cidade. Logs integrais locais `logs/final-*` e `logs/catalog-e2e.json`. Exportar Android não comprova uso em aparelho físico.
 
 README, referências, documento dos quatro pilares e PDF foram atualizados; PDF final de7 páginas renderizado e inspecionado. Isso supera a limitação de leitura do PDF registrada na auditoria inicial, mas a equipe real continua incompleta. Permanecem pendentes nomes/matrículas/papéis reais, contribuições autênticas de todos, teste físico no Expo Go e conferência final da submissão pelo grupo.
+
+
+## Esclarecimento de autoria — 30/11/2026
+
+O autor informou desenvolvimento individual com assistência de IA: **Enzo Marcelo Ribeiro Fermiano**, GitHub https://github.com/EznRB. Professor informado: GitHub https://github.com/luanhsd (perfil Luan Dantas). README, documento dos quatro pilares e guia de entrega foram ajustados à autoria individual; IA é ferramenta de apoio, não integrante acadêmico. As referências anteriores a integrantes ausentes descrevem a auditoria inicial. O enunciado exige grupo: confirmar aceitação do formato individual com o professor. RGM informado pelo autor: **43362681**. Validação física e aceitação do formato individual continuam pendentes; o histórico de commits não foi reatribuído.

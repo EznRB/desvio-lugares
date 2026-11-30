@@ -2,15 +2,21 @@
 
 ## Documento dos quatro pilares
 
+**Atualizado em:** 30/11/2026
+
 **Disciplina:** Mobile
 
-**Turma/professor:** preencher
+**Professor:** Luan Dantas — [luanhsd](https://github.com/luanhsd)
+
+**Turma:** não informada
 
 **Data:** 13/11/2026
 
-**Equipe:** identificação pendente
+**Autor:** Enzo Marcelo Ribeiro Fermiano — [EznRB](https://github.com/EznRB)
 
-Projeto acadêmico original de guia pessoal do Litoral Norte, com Expo e React Native. Campos de equipe e QA físico precisam de fatos fornecidos pelos alunos; não são resultados presumidos. A responsabilidade pelo código, inclusive apoio de IA, é da equipe.
+**Matrícula (RGM):** 43362681
+
+Projeto acadêmico original de guia pessoal do Litoral Norte, com Expo e React Native. A identificação individual está informada abaixo; QA físico continua pendente. A responsabilidade pelo código, inclusive apoio de IA, é do autor.
 
 ## 1. Motivação do projeto
 
@@ -28,28 +34,33 @@ A camada mobile foi criada para este projeto. A versão web tem mapa Leaflet/OSM
 
 ## 2. O grupo de desenvolvimento
 
-### Identificação real a preencher
+### Autoria individual declarada
 
-| Nome completo | Matrícula | GitHub | Contribuição comprovada |
-| --- | --- | --- | --- |
-| Preencher | Preencher | Preencher URL | Preencher |
-| Preencher | Preencher | Preencher URL | Preencher |
-| Preencher | Preencher | Preencher URL | Preencher |
-| Preencher | Preencher | Preencher URL | Preencher |
-
-Ajustar às pessoas reais. Não fabricar autoria ou histórico de commits. Cada integrante deve explicar o fluxo e contribuir de fato no repositório compartilhado.
-
-### Responsabilidades propostas
-
-| Frente | Responsável real | Entrega esperada |
+| Nome completo | Matrícula (RGM) | GitHub |
 | --- | --- | --- |
-| UI/UX e design system | Preencher | Identidade, componentes e adaptação tátil |
-| Frontend/navegação | Preencher | Telas, formulários e Expo Router |
-| Dados/hooks | Preencher | Catálogo, domínio, Context e AsyncStorage |
-| Hardware | Preencher | GPS, câmera, arquivos e permissões |
-| QA/documentação | Preencher | Testes, evidências, README e PDF |
+| Enzo Marcelo Ribeiro Fermiano | 43362681 | [EznRB](https://github.com/EznRB) |
 
-A API pública GET /api/places distribui snapshot somente em leitura, com filtros city, q e limit; não há banco remoto de dados pessoais. Atribuir responsáveis reais também pelo importador, API e índice semântico, sem preencher nomes fictícios. A integração de mapas é serviço externo. Gestão proposta: dividir tarefas com aceite, implementar incrementos, revisar, testar e registrar evidências. **Relato real da squad:** preencher datas, ferramenta, decisões e links de commits/PRs após a execução efetiva. A tabela não comprova trabalho já feito.
+**Professor:** Luan Dantas — [luanhsd](https://github.com/luanhsd). Identificação atualizada em 30/11/2026 conforme informação do autor. O desenvolvimento foi individual com assistência de IA; não há outros integrantes acadêmicos informados. O enunciado exige grupo, portanto a aceitação do formato individual precisa ser confirmada com o professor.
+
+### Responsabilidades e assistência
+
+R = executa/conduz; A = responde pela entrega. A responsabilidade acadêmica é individual. A implementação, a documentação e as verificações automatizadas receberam assistência de IA; essa declaração não atribui ao aluno escrita manual de todo o código ou validações físicas ainda não realizadas.
+
+| Frente | Responsável acadêmico | Apoio e situação |
+| --- | --- | --- |
+| Problema, escopo e decisões de produto | Enzo (R/A) | Tema e prioridades definidos pelo autor |
+| UI/UX, telas e navegação | Enzo (R/A) | Implementação assistida por IA; revisão e domínio pelo aluno |
+| Regras, hooks, dados e integrações | Enzo (R/A) | Implementação e verificações assistidas por IA |
+| QA automatizado, README e PDF | Enzo (R/A) | Assistência de IA; evidências em VERIFICACAO.md |
+| Teste físico e apresentação do app | Enzo (R/A) | Validação física pendente; responsabilidade do aluno |
+
+### Organização real
+
+O autor escolheu e refinou o tema, solicitou incrementos e avaliou a experiência visual e funcional durante o desenvolvimento assistido. A evolução foi registrada no repositório do autor, com documentação e verificações técnicas. Não se declara squad de várias pessoas, reuniões de equipe ou participação equilibrada inexistente. O histórico anterior foi preservado sem reatribuição de commits.
+
+### Uso de IA
+
+IA é ferramenta de apoio, autorizada pelo enunciado, e não integrante acadêmico. O autor precisa estudar e explicar funções, componentes, hooks, persistência, permissões e integrações que apresentar; responder pela entrega e executar a validação em aparelho físico. RGM informado: 43362681. A aceitação do formato individual ainda precisa ser confirmada com o professor.
 
 ## 3. Desafios no desenvolvimento
 
@@ -127,9 +138,9 @@ O diferencial pretendido é um fluxo pessoal curto, em português, com curadoria
 | Recursos nativos | 15% | GPS, câmera, haptics e persistência demonstrados em aparelho |
 | GitHub/README | 10% | Instruções, galeria real, .gitignore e commits reais do grupo |
 
-Prazo do enunciado: 07/12 às 23h59; confirmar o ano com o professor. Entregar link de repositório acessível e PDF. Publicação histórica da versão regional anterior: [aplicação HTTPS](https://desvio-lugares.vercel.app) e [repositório público](https://github.com/EznRB/desvio-lugares). Rotas de início, lugar, roteiro, passaporte e créditos responderam HTTP 200; naquela versão o fluxo regional remoto aprovou 44 verificações, sem erros de página. Evidências e versão verificada em VERIFICACAO.md. Participação real da equipe e hardware físico continuam pendentes.
+Prazo do enunciado: 07/12 às 23h59; confirmar o ano com o professor. Entregar link de repositório acessível e PDF. Publicação histórica da versão regional anterior: [aplicação HTTPS](https://desvio-lugares.vercel.app) e [repositório público](https://github.com/EznRB/desvio-lugares). Rotas de início, lugar, roteiro, passaporte e créditos responderam HTTP 200; naquela versão o fluxo regional remoto aprovou 44 verificações, sem erros de página. Evidências e versão verificada em VERIFICACAO.md. Autoria individual declarada; Confirmação do formato individual e hardware físico continuam pendentes.
 
-- [ ] Preencher integrantes, matrículas, GitHub e responsabilidades reais.
+- [ ] Confirmar o formato individual com o professor; identificação acadêmica preenchida.
 - [ ] Validar aparelho físico conforme VALIDACAO-MOBILE.md.
 - [ ] Completar desafios/retestes com evidências reais.
 - [ ] Confirmar gates técnicos e capturas de navegador.
@@ -147,7 +158,7 @@ O seletor de cidade delimita a descoberta e a busca inclui município. Roteiros 
 
 As seis entradas anteriores de São Paulo continuam no acervo por compatibilidade com links e dados pessoais, mas ficam fora do Descobrir regional. Preservar favoritos, roteiros e passaporte evita perda de histórico na evolução do catálogo. FONTES-LITORAL.md documenta as fontes e condições variáveis: gratuidades de praias referem-se somente à areia; serviços/transporte são independentes. Não são informados horários ou balneabilidade em tempo real.
 
-A versão regional anterior aprovou 44 verificações E2E remotas sem erros, incluindo detalhes das quatro cidades. Deploy 086b6bd Ready: [implantação](https://desvio-lugares-mm054oz75-eznrbs-projects.vercel.app). [CI aprovada](https://github.com/EznRB/desvio-lugares/actions/runs/43529913243): instalação limpa, nove testes, TypeScript, lint, Expo Doctor e exportações Android/web. Evidências em VERIFICACAO.md. Equipe e hardware físico permanecem pendentes.
+A versão regional anterior aprovou 44 verificações E2E remotas sem erros, incluindo detalhes das quatro cidades. Deploy 086b6bd Ready: [implantação](https://desvio-lugares-mm054oz75-eznrbs-projects.vercel.app). [CI aprovada](https://github.com/EznRB/desvio-lugares/actions/runs/43529913243): instalação limpa, nove testes, TypeScript, lint, Expo Doctor e exportações Android/web. Evidências em VERIFICACAO.md.
 
 
 ## Evolução de catálogo e IA - 29/11/2026
@@ -166,4 +177,4 @@ O primeiro uso baixa aproximadamente 150 MB; memória, conectividade e compatibi
 
 ### Grupo e verificação
 
-A equipe deve preencher responsáveis reais por importação, API, embeddings e validação de plataformas, além dos papéis anteriores. Nenhum nome, matrícula, contribuição ou teste físico é presumido. Testes finais da evolução estão em andamento; resultados e deploy atuais devem ser conferidos em VERIFICACAO.md. Aprovações históricas não substituem novos gates. Equipe, matriz de responsabilidades real e Expo Go em aparelho continuam pendentes.
+Responsável acadêmico: Enzo Marcelo Ribeiro Fermiano, com assistência de IA na implementação de importação, API e embeddings. Resultados da versão publicada estão em VERIFICACAO.md. Nome e GitHub foram informados; Confirmação do formato individual e Expo Go em aparelho continuam pendentes.

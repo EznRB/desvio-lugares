@@ -13,3 +13,7 @@ expo-env.d.ts
 /android
 dist-android/
 .vercel
+
+# Python helper caches
+__pycache__/
+*.py[cod]
