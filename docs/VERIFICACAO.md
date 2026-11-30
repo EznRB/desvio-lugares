@@ -59,3 +59,10 @@ Node24, npm ci, npx expo export --platform web --max-workers 2, npm run preview 
 - Pinos e durações são referências editoriais. Horários, valores, balneabilidade e operação da balsa não são dados em tempo real. Fontes em FONTES-LITORAL.md.
 - Onze fotos regionais representam o lugar exato; a de Mococa é contextual da Baía de Caraguatatuba vista de Massaguaçu, com legenda explícita. Autoria/licenças em CREDITOS-LITORAL.md e no app.
 - A auditoria de dependências anterior, com o mesmo package-lock, registrou três entradas moderadas na cadeia Expo → fingerprint → minimatch, sem altas/críticas no recorte de produção. Não foi repetida sem alteração de dependências. A sugestão automática de downgrade para SDK52 não foi aplicada por incompatibilidade. Relatório original local logs/audit.json.
+
+
+## Publicação verificada desta atualização
+
+Código3fa6fde publicado em https://desvio-lugares.vercel.app; implantação https://desvio-lugares-60v2v199j-eznrbs-projects.vercel.app READY. API HTTPS200 JSON com92 registros, CORS público e cache CDN HIT observados. Na produção:44 cenários anteriores,12 cenários de catálogo/API e inferência MiniLM real pela interface aprovados. Logs locais `production-e2e.log`, `production-catalog.log`, `production-ai.log`.
+
+CI do código aprovado: https://github.com/EznRB/desvio-lugares/actions/runs/46333395820 (instalação limpa,26 testes, tipos, lint, Doctor e exportações Android/web). O teste remoto de cache foi ajustado à documentação oficial: Vercel consome e remove s-maxage antes de enviar a resposta ao navegador; a origem é verificada localmente e a resposta remota confirma cache público/X-Vercel-Cache. Fonte: https://vercel.com/docs/caching/cache-control-headers. Nenhum ajuste funcional na API foi necessário.

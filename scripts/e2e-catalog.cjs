@@ -30,7 +30,12 @@ const mountedCards = () => page.getByRole('button', { name: /(?:Salvar nos|Remov
         const filtered = await context.request.get(`${base}/api/places?city=${encodeURIComponent(city)}`);
         assert.equal(filtered.status(), 200); const body = await filtered.json(); assert.equal(body.total, count); assert.ok(body.places.every(p => p.city === city));
       }
-      assert.ok(response.headers()['cache-control'].includes('s-maxage=3600'));
+      // Vercel consumes s-maxage at the CDN and removes it from the browser response.
+      // https://vercel.com/docs/caching/cache-control-headers
+      if (response.headers()['x-vercel-cache']) {
+        assert.match(response.headers()['x-vercel-cache'], /^(HIT|MISS|STALE|BYPASS)$/);
+        assert.ok(response.headers()['cache-control'].includes('public'));
+      } else assert.ok(response.headers()['cache-control'].includes('s-maxage=3600'));
       evidence.api = { count: snapshot.total, coverage: expected, generatedAt: snapshot.generatedAt, cache: response.headers()['cache-control'] };
     });
     await check('API: invalid, duplicate and excessive queries; writes rejected', async () => {

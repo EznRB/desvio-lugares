@@ -10,6 +10,6 @@ Arquitetura: sincronização manual Overpass/limites IBGE → snapshot JSON vali
 - [x] Acrescentar tela com FlatList realmente virtualizada para a base ampliada; sem fotografias, preços, horários ou duração inventados.
 - [x] Busca semântica com Transformers.js3.8.1/Apache2 e paraphrase-multilingual-MiniLM-L12-v2/Apache2 em revisão fixa; filtros geográficos determinísticos respeitados, cancelamento/erros explícitos, nenhuma resposta gerada sobre fatos desconhecidos.
 - [x] Pré-calcular embeddings reproduzíveis; validar índice/dataset e testar inferência real, API, persistência e filtros. Lint/types/testes/export web/Android conforme alterações.
-- [ ] Atualizar auditorias/documentação, corrigir deriva documental pequena no Arena, publicar e conferir ambas as entregas.
+- [x] Atualizar auditorias/documentação, corrigir deriva documental pequena no Arena, publicar e conferir ambas as entregas.
 
 Sem pagamentos, fontes vazadas ou coleta de dados pessoais. Sem inventar testes de sensores ou contribuições da equipe. Auditoria não promete nota nem aprovação do professor.
